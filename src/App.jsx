@@ -1,33 +1,19 @@
-import ReactDOM from "react-dom/client";
-import { Provider } from "react-redux";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 
-import useMobileView from "./hooks/useMobileView";
-import UrlRoutes from "./UrlRoutes";
-import store from "./redux/store";
-
-// toast
-import { Slide, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-
-import "./App.css";
+import { ThemeProvider } from "@/components/theme-provider";
+import { Toaster } from "@/components/ui/sonner";
+import Home from "@/pages/Home";
 
 export default function App() {
-  const isMobileView = useMobileView();
-
   return (
-    <Provider store={store}>
-      <UrlRoutes />
-      <ToastContainer
-        transition={Slide}
-        autoClose={3000}
-        hideProgressBar
-        closeOnClick
-        position={isMobileView ? "top-center" : "top-right"}
-        toastClassName={isMobileView ? "rounded p-4 m-4" : "rounded-lg"}
-        theme={isMobileView ? "colored" : undefined}
-      />
-    </Provider>
+    <ThemeProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+      <Toaster richColors closeButton />
+    </ThemeProvider>
   );
 }
-
-ReactDOM.createRoot(document.getElementById("root")).render(<App />);
