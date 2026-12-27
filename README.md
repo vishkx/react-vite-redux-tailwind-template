@@ -1,96 +1,75 @@
-# React-Vite-Redux-Tailwind Template
+# React + Vite + Redux + Tailwind template
 
+[![build](https://github.com/vishkx/react-vite-redux-tailwind-template/actions/workflows/build.yml/badge.svg)](https://github.com/vishkx/react-vite-redux-tailwind-template/actions/workflows/build.yml)
+[![License: MIT](https://img.shields.io/github/license/vishkx/react-vite-redux-tailwind-template)](LICENSE)
 
-<span align="center">
+A React starter with routing, state, styling and components already wired together. It runs on [Bun](https://bun.com), so you don't need Node.js or npm.
 
-![GitHub release](https://img.shields.io/github/v/release/Vishal-Katta/react-vite-redux-tailwind-template)
-[![Build Status](https://github.com/Vishal-Katta/react-vite-redux-tailwind-template/actions/workflows/build.yml/badge.svg)](https://github.com/Vishal-Katta/react-vite-redux-tailwind-template/actions/workflows/build.yml)
-[![GitHub license](https://img.shields.io/github/license/Vishal-Katta/react-vite-redux-tailwind-template)](https://github.com/Vishal-Katta/react-vite-redux-tailwind-template)
+## What's included
 
----
+| Tool                                                                             | Used for                                              |
+| -------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| [React 19](https://react.dev) and [React Router 8](https://reactrouter.com)      | User interface and pages                              |
+| [Vite 8](https://vite.dev)                                                       | Dev server and production build, with gzipped output  |
+| [Redux Toolkit](https://redux-toolkit.js.org)                                    | App state and async requests, with action logs in dev |
+| [Tailwind CSS 4](https://tailwindcss.com) and [shadcn/ui](https://ui.shadcn.com) | Styling, components, and light and dark themes        |
+| [Axios](https://axios-http.com) and [Sonner](https://sonner.emilkowal.ski)       | API requests and toast messages                       |
+| ESLint and Prettier                                                              | Code checks and formatting                            |
 
-[![GitHub issues](https://img.shields.io/github/issues/Vishal-Katta/react-vite-redux-tailwind-template)](https://github.com/Vishal-Katta/react-vite-redux-tailwind-template/issues)
-[![GitHub forks](https://img.shields.io/github/forks/Vishal-Katta/react-vite-redux-tailwind-template)](https://github.com/Vishal-Katta/react-vite-redux-tailwind-template/network)
-[![GitHub stars](https://img.shields.io/github/stars/Vishal-Katta/react-vite-redux-tailwind-template)](https://github.com/Vishal-Katta/react-vite-redux-tailwind-template/stargazers)
-![GitHub contributors](https://img.shields.io/github/contributors/Vishal-Katta/react-vite-redux-tailwind-template)
-[![Bugs](https://sonarcloud.io/api/project_badges/measure?project=Vishal-Katta_react-vite-redux-tailwind-template&metric=bugs)](https://sonarcloud.io/dashboard?id=Vishal-Katta_react-vite-redux-tailwind-template)
-[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=Vishal-Katta_react-vite-redux-tailwind-template&metric=sqale_rating)](https://sonarcloud.io/dashboard?id=Vishal-Katta_react-vite-redux-tailwind-template)
-[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=Vishal-Katta_react-vite-redux-tailwind-template&metric=security_rating)](https://sonarcloud.io/dashboard?id=Vishal-Katta_react-vite-redux-tailwind-template)
-[![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=Vishal-Katta_react-vite-redux-tailwind-template&metric=vulnerabilities)](https://sonarcloud.io/dashboard?id=Vishal-Katta_react-vite-redux-tailwind-template)
-![GitHub commits since latest release ](https://img.shields.io/github/commits-since/Vishal-Katta/react-vite-redux-tailwind-template/latest/main)
+## Get started
 
-</span>
-
-## Introduction
-
-This project relies on several external libraries and frameworks to enhance development efficiency, improve UI/UX, and streamline state management.
-
-![Project Stack](/public/ProjectStack.png)
-
-You can checkout chrome's lighthouse report while running the build! 😏
-
-## Installation
-
-To clone the project, Run the following command in your terminal:
+You need [Bun](https://bun.com/docs/installation) 1.4 or newer.
 
 ```bash
-git clone https://github.com/Vishal-Katta/react-vite-redux-tailwind-template.git
+git clone https://github.com/vishkx/react-vite-redux-tailwind-template.git my-app
+cd my-app
+bun install
+bun run dev
 ```
 
-## Running the Server
+Open http://localhost:5173 and edit `src/pages/Home.jsx`.
 
-To start the development server, you can use npm scripts. Run the following command in your terminal:
+## Scripts
+
+| Command           | What it does                   |
+| ----------------- | ------------------------------ |
+| `bun run dev`     | Starts the dev server          |
+| `bun run build`   | Builds the app into `dist`     |
+| `bun run preview` | Serves the built app locally   |
+| `bun run lint`    | Checks the code with ESLint    |
+| `bun run format`  | Formats the code with Prettier |
+
+For staging, use `start:stag` and `build:stag`, which read `.env.staging`. `start:prod` and `build:prod` read `.env.production`.
+
+## Project structure
+
+```text
+src/
+  components/      Theme provider and toggle
+    ui/            shadcn/ui components, yours to edit
+  lib/api.js       Axios client for your backend
+  lib/utils.js     cn() helper for class names
+  pages/           One file per page
+  store/           Redux store
+    slices/        One slice per feature
+  App.jsx          Routes and providers
+  index.css        Tailwind and theme colors
+```
+
+`@/` points to `src/`, so you can write `import { api } from "@/lib/api"`.
+
+## Common tasks
+
+**Add a shadcn/ui component**
 
 ```bash
-cd react-vite-redux-tailwind-template
-npm install
-npm start
+bunx shadcn@latest add dialog
 ```
 
-## Dependencies
-A list of dependencies used in the project, along with brief explanations for each.
+**Connect your backend.** Copy `.env.example` to `.env`, set `VITE_BACKEND_API_URL`, and make requests with `api` from `@/lib/api`. Don't put secrets there, because every `VITE_` variable ends up in the browser.
 
-- ![React](https://img.shields.io/badge/React-_-61DAFB?logo=react)  
-  React is a JavaScript library for building user interfaces, developed and maintained by Facebook.
+**Change the theme.** Edit the color variables at the top of `src/index.css`.
 
-- ![React DOM](https://img.shields.io/badge/React%20DOM-_-61DAFB?logo=react)  
-  React DOM is the package responsible for rendering React components in the DOM.
+## License
 
-- ![React Router DOM](https://img.shields.io/badge/React%20Router%20DOM-_-CA4245?logo=react-router)  
-  React Router DOM provides declarative routing for React applications, enabling navigation between different components.
-
-- ![Redux Toolkit](https://img.shields.io/badge/Redux%20Toolkit-_-purple?logo=redux)  
-  Redux Toolkit is the official toolset for efficient Redux development, offering simplified Redux setup and improved developer experience.
-
-- ![React Redux](https://img.shields.io/badge/React%20Redux-_-764ABC?logo=redux)  
-  React Redux is the official React bindings for Redux, allowing React components to interact with the Redux store.
-
-- ![Axios](https://img.shields.io/badge/Axios-_-blue?logo=axios)  
-  Axios is a promise-based HTTP client for making HTTP requests from the browser.
-
-- ![Material UI](https://img.shields.io/badge/Material%20UI-_-blue?logo=material-ui)  
-  Material UI is a popular React UI framework that provides pre-designed React components following the Material Design guidelines.
-
-- ![Tailwind CSS Forms](https://img.shields.io/badge/Tailwind%20CSS%20Forms-_-blue?logo=tailwind-css)  
-  Tailwind CSS Forms provides styles and utilities for styling forms in Tailwind CSS.
-
-- ![React Toastify](https://img.shields.io/badge/React%20Toastify-_-blue?logo=react)  
-  React Toastify is a notification library for React applications, providing customizable toast notifications.
-
-- ![Emotion](https://img.shields.io/badge/Emotion-_-purple?logo=emotion)  
-  Emotion is a popular CSS-in-JS library for styling React components.
-
-- ![Material UI Icons](https://img.shields.io/badge/Material%20UI%20Icons-_-orange?logo=material-ui)  
-  Material UI Icons provides a collection of high-quality icons for use with Material-UI components.
-
-- ![React Icons](https://img.shields.io/badge/React%20Icons-_-blue?logo=react)  
-  React Icons provides a collection of popular icon libraries as React components for easy integration.
-
-- ![Redux Logger](https://img.shields.io/badge/Redux%20Logger-_-764ABC?logo=redux)  
-  Redux Logger is a middleware for Redux that logs actions and state changes, useful for debugging Redux applications.
-
-- ![Redux Thunk](https://img.shields.io/badge/Redux%20Thunk-_-764ABC?logo=redux)  
-  Redux Thunk is a Redux middleware that allows dispatching asynchronous actions, enabling more complex logic in Redux.
-
-- ![Tailwind Scrollbar Hide](https://img.shields.io/badge/Tailwind%20Scrollbar%20Hide-_-blue?logo=tailwind-css)  
-  Tailwind Scrollbar Hide is a utility for hiding scrollbars in Tailwind CSS, useful for customizing scrollbar appearance.
+[MIT](LICENSE)
