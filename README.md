@@ -11,6 +11,15 @@ A React starter with routing, state, styling and components already wired togeth
   <img src=".github/assets/start-page-light.png" alt="The start page: a live request through the stack, with the logo and version of each tool below it" />
 </picture>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/lighthouse-dark.png" />
+    <img src=".github/assets/lighthouse-light.png" width="480" alt="Lighthouse scores on desktop: performance 100, accessibility 100, best practices 100 and SEO 100" />
+  </picture>
+  <br />
+  Lighthouse scores for the start page on desktop, measured locally in December 2026. On mobile, performance is 99 and the rest are 100.
+</p>
+
 ## What's included
 
 | Tool                                                                             | Used for                                              |
@@ -37,15 +46,6 @@ Open http://localhost:5173 and edit `src/pages/Home.jsx`.
 
 If you use npm, run `npm create react-vite-redux-tailwind my-app` instead of the first command.
 
-## Lighthouse scores
-
-| Production build | Performance | Accessibility | Best practices | SEO |
-| ---------------- | ----------- | ------------- | -------------- | --- |
-| Mobile           | 99          | 100           | 100            | 100 |
-| Desktop          | 100         | 100           | 100            | 100 |
-
-Measured locally on the start page in December 2026. To check your own build, run `bun run build` and `bun run preview`, then open Lighthouse in Chrome's DevTools.
-
 ## Scripts
 
 | Command           | What it does                   |
@@ -58,6 +58,8 @@ Measured locally on the start page in December 2026. To check your own build, ru
 | `bun run format`  | Formats the code with Prettier |
 
 For staging, use `start:stag` and `build:stag`, which read `.env.staging`. `start:prod` and `build:prod` read `.env.production`.
+
+To check your build with Lighthouse, run `bun run build` and `bun run preview`, then open Lighthouse in Chrome's DevTools.
 
 ## Project structure
 
