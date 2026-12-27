@@ -1,12 +1,19 @@
+import { ThemeProvider } from "next-themes";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 
-import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import Home from "@/pages/Home";
 
 export default function App() {
   return (
-    <ThemeProvider>
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="system"
+      enableSystem
+      disableTransitionOnChange
+      // Its inline script only helps server rendering, and React 19 warns about it here
+      scriptProps={{ type: "application/json" }}
+    >
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Home />} />

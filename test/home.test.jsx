@@ -2,9 +2,9 @@ import { afterEach, expect, mock, test } from "bun:test";
 import { configureStore } from "@reduxjs/toolkit";
 import { fireEvent, render, screen } from "@testing-library/react";
 import axios from "axios";
+import { ThemeProvider } from "next-themes";
 import { Provider } from "react-redux";
 
-import { ThemeProvider } from "@/components/theme-provider";
 import Home from "@/pages/Home";
 import products from "@/store/slices/productsSlice";
 
@@ -16,7 +16,10 @@ afterEach(() => {
 const renderHome = () =>
   render(
     <Provider store={configureStore({ reducer: { products } })}>
-      <ThemeProvider>
+      <ThemeProvider
+        attribute="class"
+        scriptProps={{ type: "application/json" }}
+      >
         <Home />
       </ThemeProvider>
     </Provider>,
