@@ -5,6 +5,11 @@
 
 A React starter with routing, state, styling and components already wired together. It runs on [Bun](https://bun.com), so you don't need Node.js or npm.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/start-page-dark.png" />
+  <img src=".github/assets/start-page-light.png" alt="The start page: a live request through the stack, with the logo and version of each tool below it" />
+</picture>
+
 ## What's included
 
 | Tool                                                                             | Used for                                              |
@@ -29,6 +34,15 @@ bun run dev
 
 Open http://localhost:5173 and edit `src/pages/Home.jsx`.
 
+## Lighthouse scores
+
+| Production build | Performance | Accessibility | Best practices | SEO |
+| ---------------- | ----------- | ------------- | -------------- | --- |
+| Mobile           | 100         | 100           | 100            | 100 |
+| Desktop          | 100         | 100           | 100            | 100 |
+
+Measured locally on the start page in December 2026. To check your own build, run `bun run build` and `bun run preview`, then open Lighthouse in Chrome's DevTools.
+
 ## Scripts
 
 | Command           | What it does                   |
@@ -36,6 +50,7 @@ Open http://localhost:5173 and edit `src/pages/Home.jsx`.
 | `bun run dev`     | Starts the dev server          |
 | `bun run build`   | Builds the app into `dist`     |
 | `bun run preview` | Serves the built app locally   |
+| `bun run test`    | Runs the page tests            |
 | `bun run lint`    | Checks the code with ESLint    |
 | `bun run format`  | Formats the code with Prettier |
 
@@ -44,6 +59,8 @@ For staging, use `start:stag` and `build:stag`, which read `.env.staging`. `star
 ## Project structure
 
 ```text
+public/products.json   Demo data for the start page
+test/              Page tests
 src/
   components/      Theme provider and toggle
     ui/            shadcn/ui components, yours to edit
@@ -52,6 +69,7 @@ src/
   pages/           One file per page
   store/           Redux store
     slices/        One slice per feature
+  assets/stack/    Logos on the start page
   App.jsx          Routes and providers
   index.css        Tailwind and theme colors
 ```
@@ -69,6 +87,10 @@ bunx shadcn@latest add dialog
 **Connect your backend.** Copy `.env.example` to `.env`, set `VITE_BACKEND_API_URL`, and make requests with `api` from `@/lib/api`. Don't put secrets there, because every `VITE_` variable ends up in the browser.
 
 **Change the theme.** Edit the color variables at the top of `src/index.css`.
+
+## Credits
+
+Logos on the start page come from [Devicon](https://devicon.dev) and [Simple Icons](https://simpleicons.org), and belong to their owners.
 
 ## License
 

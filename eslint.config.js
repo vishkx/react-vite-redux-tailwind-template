@@ -23,4 +23,9 @@ export default defineConfig([
     files: ["src/components/ui/**", "src/components/theme-provider.jsx"],
     rules: { "react-refresh/only-export-components": "off" },
   },
+  {
+    files: ["test/**"],
+    languageOptions: { globals: globals.node },
+    rules: { "react-refresh/only-export-components": "off" },
+  },
 ]);
