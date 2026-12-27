@@ -1,0 +1,38 @@
+{
+  "name": "create-react-vite-redux-tailwind",
+  "version": "0.0.0",
+  "description": "Create a React 19 app with Vite, Redux Toolkit, Tailwind CSS 4 and shadcn/ui, running on Bun",
+  "type": "module",
+  "bin": {
+    "create-react-vite-redux-tailwind": "cli.js"
+  },
+  "files": [
+    "cli.js"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "react",
+    "vite",
+    "redux-toolkit",
+    "tailwindcss",
+    "shadcn-ui",
+    "bun",
+    "react-router",
+    "starter-template",
+    "template",
+    "frontend"
+  ],
+  "author": "vishkx (https://github.com/vishkx)",
+  "license": "MIT",
+  "homepage": "https://github.com/vishkx/react-vite-redux-tailwind-template#readme",
+  "bugs": {
+    "url": "https://github.com/vishkx/react-vite-redux-tailwind-template/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vishkx/react-vite-redux-tailwind-template.git",
+    "directory": "cli"
+  }
+}
