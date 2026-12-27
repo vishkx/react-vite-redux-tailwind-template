@@ -1,9 +1,11 @@
+import { cn } from "@/lib/utils";
+
 export function StackList({ title, items }) {
   return (
     <section className="grid gap-4 md:grid-cols-[10rem_1fr] md:gap-8">
       <h2 className="text-2xl font-semibold">{title}</h2>
       <ul className="grid overflow-hidden rounded-lg border bg-card sm:grid-cols-2">
-        {items.map(({ name, role, version, icon, href }) => (
+        {items.map(({ name, role, version, icon, href, adapt }) => (
           <li key={name} className="-mr-px -mb-px border-r border-b">
             <a
               href={href}
@@ -14,9 +16,12 @@ export function StackList({ title, items }) {
               <img
                 src={icon}
                 alt=""
-                width="44"
-                height="44"
-                className="size-11 shrink-0 dark:rounded-lg dark:bg-white dark:p-1.5"
+                width="40"
+                height="40"
+                className={cn(
+                  "size-10 shrink-0",
+                  adapt && "dark:hue-rotate-180 dark:invert",
+                )}
               />
               <span className="min-w-0">
                 <span className="flex flex-wrap items-baseline gap-x-2">

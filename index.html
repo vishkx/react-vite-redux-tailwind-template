@@ -9,16 +9,7 @@
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>React starter</title>
-    <script>
-      // Set the theme before the first paint, so dark mode doesn't flash white
-      if (
-        (localStorage.getItem("theme") ??
-          (matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light")) === "dark"
-      )
-        document.documentElement.classList.add("dark");
-    </script>
+    <meta name="color-scheme" content="light dark" />
   </head>
   <body>
     <div id="root"></div>

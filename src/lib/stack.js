@@ -16,6 +16,7 @@ const version = (range) => range.replace(/^\D*/, "");
 
 export const icons = { react, redux, vite };
 
+// `adapt` lightens logos that would be too dark in the dark theme
 export const stack = [
   {
     name: "React",
@@ -36,6 +37,7 @@ export const stack = [
     role: "App state and requests",
     version: version(dependencies["@reduxjs/toolkit"]),
     icon: redux,
+    adapt: true,
     href: "https://redux-toolkit.js.org",
   },
   {
@@ -43,6 +45,7 @@ export const stack = [
     role: "Pages and links",
     version: version(dependencies["react-router"]),
     icon: reactRouter,
+    adapt: true,
     href: "https://reactrouter.com",
   },
   {
@@ -56,6 +59,7 @@ export const stack = [
     name: "shadcn/ui",
     role: "Components you can edit",
     icon: shadcn,
+    adapt: true,
     href: "https://ui.shadcn.com",
   },
   {
@@ -63,6 +67,7 @@ export const stack = [
     role: "API requests",
     version: version(dependencies.axios),
     icon: axios,
+    adapt: true,
     href: "https://axios-http.com",
   },
   {

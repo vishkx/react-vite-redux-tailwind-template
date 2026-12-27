@@ -38,7 +38,7 @@ Open http://localhost:5173 and edit `src/pages/Home.jsx`.
 
 | Production build | Performance | Accessibility | Best practices | SEO |
 | ---------------- | ----------- | ------------- | -------------- | --- |
-| Mobile           | 100         | 100           | 100            | 100 |
+| Mobile           | 99          | 100           | 100            | 100 |
 | Desktop          | 100         | 100           | 100            | 100 |
 
 Measured locally on the start page in December 2026. To check your own build, run `bun run build` and `bun run preview`, then open Lighthouse in Chrome's DevTools.
@@ -86,7 +86,7 @@ bunx shadcn@latest add dialog
 
 **Connect your backend.** Copy `.env.example` to `.env`, set `VITE_BACKEND_API_URL`, and make requests with `api` from `@/lib/api`. Don't put secrets there, because every `VITE_` variable ends up in the browser.
 
-**Change the theme.** Edit the color variables at the top of `src/index.css`.
+**Change the theme.** Pick one at [ui.shadcn.com/themes](https://ui.shadcn.com/themes) and paste its variables into `src/index.css`. Light and dark switching uses [next-themes](https://github.com/pacocoursey/next-themes).
 
 ## Credits
 
