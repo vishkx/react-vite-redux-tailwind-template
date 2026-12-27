@@ -1,6 +1,7 @@
 # React + Vite + Redux + Tailwind template
 
 [![build](https://github.com/vishkx/react-vite-redux-tailwind-template/actions/workflows/build.yml/badge.svg)](https://github.com/vishkx/react-vite-redux-tailwind-template/actions/workflows/build.yml)
+[![npm](https://img.shields.io/npm/v/create-react-vite-redux-tailwind)](https://www.npmjs.com/package/create-react-vite-redux-tailwind)
 [![License: MIT](https://img.shields.io/github/license/vishkx/react-vite-redux-tailwind-template)](LICENSE)
 
 A React starter with routing, state, styling and components already wired together. It runs on [Bun](https://bun.com), so you don't need Node.js or npm.
@@ -26,13 +27,15 @@ A React starter with routing, state, styling and components already wired togeth
 You need [Bun](https://bun.com/docs/installation) 1.4 or newer.
 
 ```bash
-git clone https://github.com/vishkx/react-vite-redux-tailwind-template.git my-app
+bun create react-vite-redux-tailwind my-app
 cd my-app
 bun install
 bun run dev
 ```
 
 Open http://localhost:5173 and edit `src/pages/Home.jsx`.
+
+If you use npm, run `npm create react-vite-redux-tailwind my-app` instead of the first command.
 
 ## Lighthouse scores
 
